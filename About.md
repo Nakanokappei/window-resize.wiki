@@ -1,5 +1,15 @@
 # About Window Resize
 
+## Inspiration
+
+Window Resize was inspired by [**Windowサイズ!**](https://www.vector.co.jp/soft/win95/util/se188835.html), a classic Windows utility created by **MARiN** (佐藤 雅弘 / Masahiro Sato).
+
+Back when the author of Window Resize worked as a PC magazine editor, capturing application screenshots at precise dimensions was a daily task. Windowサイズ! was the go-to tool for that — so essential, in fact, that the author once contacted MARiN directly to request a fix for an inconsistent tab order in the controls. MARiN graciously updated the software, and it continued to be a trusted part of the everyday workflow.
+
+The name **Window Resize** is a deliberate nod to that lineage. The "Re" in "Resize" carries the meaning of revisiting and rebuilding the same idea — a precise window sizing tool — for a new platform and a new era.
+
+This project exists out of respect and gratitude for the original Windowサイズ! and its creator.
+
 ## What is Window Resize?
 
 Window Resize is a macOS menu bar utility that lets you resize any running application window to an exact pixel size — in just two clicks.
