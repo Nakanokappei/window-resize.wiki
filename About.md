@@ -2,7 +2,7 @@
 
 ## Inspiration
 
-Window Resize was inspired by [**Windowサイズ!**](https://www.vector.co.jp/soft/win95/util/se188835.html), a classic Windows utility created by **MARiN** (佐藤 雅弘 / Masahiro Sato).
+Window Resize was inspired by [**Windowサイズ!**](https://www.vector.co.jp/soft/win95/util/se188835.html) ("Window Size!" — "サイズ" is the Japanese word for "size"), a classic Windows utility created by **MARiN** (佐藤 雅弘 / Masahiro Sato).
 
 Back when the author of Window Resize worked as a PC magazine editor, capturing application screenshots at precise dimensions was a daily task. Windowサイズ! was the go-to tool for that — so essential, in fact, that the author once contacted MARiN directly to request a fix for an inconsistent tab order in the controls. MARiN graciously updated the software, and it continued to be a trusted part of the everyday workflow.
 
