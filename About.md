@@ -12,9 +12,9 @@ This project exists out of respect and gratitude for the original Windowサイ�
 
 ## What is Window Resize?
 
-Window Resize is a macOS menu bar utility that lets you resize any running application window to an exact pixel size — in just two clicks.
+Window Resize is a macOS menu bar utility that sizes any application window to an exact pixel size — either by dragging or entirely from the keyboard.
 
-It lives in your menu bar, lists all open windows, and offers a set of preset sizes to choose from. No dragging edges, no guessing dimensions, no measuring.
+It runs quietly in the menu bar with no window of its own. While you drag a window edge, it watches the size and, when you get close to one of your preset sizes, shows an overlay border marking the target. Release the mouse and the window snaps to that exact size. For keyboard-driven work, Quick Presets and incremental resize shortcuts apply sizes without touching the mouse at all.
 
 ## Who is it for?
 
@@ -25,63 +25,122 @@ It lives in your menu bar, lists all open windows, and offers a set of preset si
 
 ## How it works
 
-1. Click the menu bar icon
-2. Hover over a running application to see its windows
-3. Select a preset size — the window resizes instantly
+### Snap resize (drag)
 
-Optionally, Window Resize can capture a screenshot of the window immediately after resizing.
+1. Drag any window's edge or corner to resize it
+2. As the size approaches a preset, an overlay border and size label appear
+3. Release the mouse — the window snaps to the preset size
+
+The snap threshold is 50pt: both width and height must independently fall within that distance of a preset. The window's position is preserved; only its size changes. Hold **Shift** while dragging to lock the original aspect ratio.
+
+Move drags (position-only changes) are deliberately ignored — macOS Sequoia and later provide native edge and corner snapping for that.
+
+### Keyboard
+
+| Shortcut | Action |
+|---|---|
+| `Control+Option+1`–`9` | Apply Quick Preset 1–9 to the frontmost window |
+| `Control+Option+Arrows` | Grow / shrink by 10px, center-anchored |
+| `Control+Option+Shift+Arrows` | Precision mode — grow / shrink by 1px |
+| `Control+Option+Z` | Undo (per-window resize history) |
+| `Control+Option+Shift+Z` | Redo |
+
+Every binding is customizable in Settings, with conflict detection against macOS system shortcuts and against other actions in the app. Keyboard operations show a brief centered HUD on the target window confirming the applied size.
+
+Shortcuts are intercepted with a `CGEvent` tap and consumed before the foreground app sees them, so there is no system beep.
 
 ## Key Features
 
 | Feature | Details |
 |---------|---------|
-| Built-in presets | 12 sizes covering MacBook, iMac, and standard resolutions (XGA, HD, 4K, etc.) |
+| Snap-to-preset resize | Drag to resize; snaps to the nearest enabled preset within 50pt |
+| Overlay preview | Configurable border — 9 colors, solid / dashed / animated ("marching ants") |
+| Aspect ratio display | Live ratio shown during resize (16:9, 4:3, golden ratio, etc.) |
+| Shift to lock ratio | Hold Shift while resizing to constrain proportions |
+| Quick Presets | Up to 9 named sizes on `Control+Option+1`–`9`, editable labels and dimensions |
+| Incremental resize | ±10px, or ±1px in precision mode, center-anchored |
+| Undo / Redo | Per-window frame history |
+| Built-in presets | 18 sizes from VGA to 4K UHD, individually enabled or disabled |
 | Custom presets | Define your own sizes with labels |
-| Screenshot capture | Auto-capture after resize (file save + clipboard) |
 | Multi-display | Works across all connected displays |
-| Localization | 16 languages supported |
-| Launch at login | Optional, via macOS login items |
-| Lightweight | Pure Swift, no Electron, no background processes |
+| Localization | 16 languages, following the macOS system language |
+| Launch at login | Optional, via `SMAppService` |
+| Lightweight | Pure Swift, no Electron, no helper processes |
+
+## Settings
+
+The settings window has four tabs:
+
+- **General** — Quick Presets (label, size, shortcut), Launch at Login, Shift-to-lock-ratio
+- **Appearance** — overlay border color, line style and animation, set independently for plain resize and for snap; aspect ratio label toggle
+- **Shortcuts** — every keyboard binding in a two-column grid, with conflict alerts
+- **Presets** — the 18 built-in presets with enable / disable toggles
 
 ## System Requirements
 
 - macOS 13.0 (Ventura) or later
-- Accessibility permission (required for window resizing)
-- Screen Recording permission (optional, for screenshot feature)
+- Apple Silicon or Intel
+- Accessibility permission (required — the app cannot resize any window without it)
+
+No Screen Recording permission is needed.
 
 ## Built-in Preset Sizes
 
-| Label | Width | Height |
-|-------|------:|-------:|
-| MacBook Air 13" | 1470 | 956 |
-| MacBook Air 15" | 1710 | 1112 |
-| MacBook Pro 14" | 1512 | 982 |
-| MacBook Pro 16" | 1728 | 1117 |
-| iMac 24" | 2048 | 1329 |
-| XGA | 1024 | 768 |
-| WXGA | 1280 | 800 |
-| HD (720p) | 1280 | 720 |
-| Full HD (1080p) | 1920 | 1080 |
-| WUXGA | 1920 | 1200 |
-| QHD (1440p) | 2560 | 1440 |
-| 4K UHD | 3840 | 2160 |
+18 presets, sorted by pixel area. Six Mac-specific sizes are disabled by default because they match particular Mac displays and make poor general-purpose snap targets — enable them in the Presets tab if you want them.
+
+| Size | Label | Default |
+|------|-------|---------|
+| 640 × 480 | VGA | On |
+| 800 × 600 | SVGA | On |
+| 1024 × 768 | XGA | On |
+| 1280 × 720 | HD | On |
+| 1280 × 800 | WXGA | On |
+| 1080 × 1080 | Instagram | On |
+| 1280 × 1024 | SXGA | On |
+| 1440 × 900 | MacBook Air 13" | Off |
+| 1024 × 1366 | iPad | On |
+| 1470 × 956 | MacBook Air 13" M3 | Off |
+| 1512 × 982 | MacBook Air 15" | Off |
+| 1680 × 1050 | WSXGA+ | On |
+| 1728 × 1117 | MacBook Pro 14" | Off |
+| 1920 × 1080 | Full HD | On |
+| 1920 × 1200 | WUXGA | On |
+| 2560 × 1440 | QHD / iMac | Off |
+| 2560 × 1600 | MacBook Pro 16" | Off |
+| 3840 × 2160 | 4K UHD | On |
+
+## Quick Preset Defaults
+
+| Shortcut | Label | Size | Shape |
+|----------|-------|------|-------|
+| `Control+Option+1` | Writing | 1280 × 800 | Landscape 16:10 |
+| `Control+Option+2` | Reading | 900 × 1200 | Portrait 3:4 |
+| `Control+Option+3` | Browsing | 1440 × 900 | Wide 16:10 |
+| `Control+Option+4` | Sidebar | 720 × 900 | Narrow 4:5 |
+| `Control+Option+5` | Preview | 1920 × 1080 | Full wide 16:9 |
 
 ## Architecture
 
-Window Resize is built with **Swift** (SwiftUI + AppKit) and compiled directly with `swiftc` — no Xcode project file. The entire source is approximately 1,200 lines across 10 files.
+Window Resize is built with **Swift** (SwiftUI + AppKit) and compiled directly with `swiftc` — there is no Xcode project file. The source is approximately 4,000 lines across 17 files.
 
 - Window enumeration: `CGWindowListCopyWindowInfo`
 - Window resizing: `AXUIElement` API (Accessibility framework)
-- Screenshot: `SCScreenshotManager` (macOS 14+) with `CGWindowListCreateImage` fallback
-- Settings: `UserDefaults` + `SMAppService`
-- Menu: `NSStatusItem` + `NSMenu` (AppKit)
+- Drag tracking: `NSEvent` global monitors plus `CGWindowList` polling, throttled to 50ms
+- Shortcut interception: `CGEvent.tapCreate` at the session event tap, so matched keys are consumed
+- Overlay: borderless `NSWindow` at floating level, ignoring mouse events
+- Settings: `UserDefaults` + `SMAppService`, SwiftUI views hosted in an `NSHostingController`
+- Menu bar: `NSStatusItem` + `NSMenu` (AppKit)
+
+The `CGEvent` tap is why the app is not sandboxed — event taps are unavailable inside App Sandbox.
 
 ## Distribution
 
 | Channel | Signing | Status |
 |---------|---------|--------|
 | Direct download (GitHub) | Developer ID + Notarized | Available |
-| Mac App Store | Apple Distribution + Sandbox | Under review |
+| Mac App Store | — | Abandoned (see [[Status]]) |
+
+Two formats are published: a ZIP containing the app, and a `.pkg` installer that can optionally install the user manuals.
 
 ## License
 
